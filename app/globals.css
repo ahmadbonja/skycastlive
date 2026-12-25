@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: var(--ink);
+  --color-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-track: var(--track);
+}
+
+/* ---------- Tone: chosen by the weather scene (or forced by dark mode) ---------- */
+:root,
+[data-tone="light"] {
+  --ink: #0c2038;
+  --ink-soft: #34495f;
+  --accent: #0b57b7;
+  --glass: rgb(255 255 255 / 0.52);
+  --glass-strong: rgb(255 255 255 / 0.94);
+  --glass-edge: rgb(255 255 255 / 0.65);
+  --track: rgb(12 32 56 / 0.12);
+  --shadow: rgb(20 50 90 / 0.18);
+  color-scheme: light;
+}
+
+[data-tone="dark"] {
+  --ink: #f4f8ff;
+  --ink-soft: #c3d0e4;
+  --accent: #8cc8ff;
+  --glass: rgb(12 22 44 / 0.46);
+  --glass-strong: rgb(16 27 50 / 0.96);
+  --glass-edge: rgb(255 255 255 / 0.13);
+  --track: rgb(255 255 255 / 0.14);
+  --shadow: rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+body {
+  background: #0f1d36;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-edge);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 30px -12px var(--shadow);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  .chip {
+    background: var(--glass);
+    border: 1px solid var(--glass-edge);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.2s, background-color 0.2s;
+  }
+  .chip:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: var(--glass-strong);
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--glass);
+    border-radius: 1.5rem;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, var(--glass-edge) 50%, transparent 80%);
+    animation: shimmer 1.4s infinite;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--track) transparent;
+}
+
+/* ---------- Scene effects ---------- */
+.raindrop {
+  position: absolute;
+  top: -15vh;
+  width: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(transparent, rgb(200 224 255 / 0.85));
+  animation: rain-fall linear infinite;
+  will-change: transform;
+}
+.splash {
+  position: absolute;
+  width: 14px;
+  height: 4px;
+  border: 1px solid rgb(200 224 255 / 0.7);
+  border-radius: 50%;
+  opacity: 0;
+  animation: splash ease-out infinite;
+}
+.snow-fall {
+  position: absolute;
+  top: -5vh;
+  animation: snow-fall linear infinite;
+  will-change: transform;
+}
+.snow-flake {
+  display: block;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px rgb(120 160 210 / 0.55);
+  animation: sway ease-in-out infinite alternate;
+}
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px #cfe0ff;
+  animation: twinkle ease-in-out infinite;
+}
+.shooting-star {
+  position: absolute;
+  top: 12%;
+  left: 70%;
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, #fff, transparent);
+  opacity: 0;
+  animation: shoot 9s ease-in infinite;
+}
+.cloud-drift {
+  position: absolute;
+  left: 0;
+  animation: drift linear infinite;
+  will-change: transform;
+}
+.fog-bank {
+  position: absolute;
+  left: -50%;
+  width: 200%;
+  height: 34vh;
+  filter: blur(28px);
+  animation: fog-roll ease-in-out infinite alternate;
+}
+.sun-halo {
+  animation: pulse-glow 5s ease-in-out infinite;
+}
+.sun-rays {
+  animation: spin 70s linear infinite;
+}
+.moon-glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+.wind-line {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.8), transparent);
+  animation: gust linear infinite;
+}
+.leaf {
+  position: absolute;
+  left: 0;
+  width: 10px;
+  height: 7px;
+  border-radius: 80% 0;
+  background: #7fa65a;
+  animation: leaf-fly linear infinite;
+}
+.tree {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: tree-sway 1.8s ease-in-out infinite alternate;
+}
+
+/* ---------- Weather icons ---------- */
+.wi-spin {
+  transform-origin: 32px 32px;
+  animation: spin 14s linear infinite;
+}
+.wi-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: icon-pulse 3s ease-in-out infinite;
+}
+.wi-float {
+  animation: icon-float 4s ease-in-out infinite alternate;
+}
+.wi-float-slow {
+  animation: icon-float 6s ease-in-out infinite alternate-reverse;
+}
+.wi-drop {
+  animation: icon-drop 1.1s linear infinite;
+}
+.wi-flake {
+  animation: icon-flake 2.6s linear infinite;
+}
+.wi-bolt {
+  animation: icon-bolt 2.4s linear infinite;
+}
+.wi-fog {
+  animation: icon-fog 3s ease-in-out infinite alternate;
+}
+.wi-star {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes rain-fall {
+  to { transform: translate3d(-6vh, 125vh, 0); }
+}
+@keyframes splash {
+  0% { transform: scale(0.2); opacity: 0.9; }
+  40%, 100% { transform: scale(1.4); opacity: 0; }
+}
+@keyframes snow-fall {
+  to { transform: translate3d(0, 112vh, 0); }
+}
+@keyframes sway {
+  from { transform: translateX(-22px); }
+  to { transform: translateX(22px); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes shoot {
+  0%, 88% { transform: translate(0, 0) rotate(-28deg); opacity: 0; }
+  90% { opacity: 1; }
+  100% { transform: translate(-320px, 170px) rotate(-28deg); opacity: 0; }
+}
+@keyframes drift {
+  from { transform: translateX(-450px); }
+  to { transform: translateX(100vw); }
+}
+@keyframes fog-roll {
+  from { transform: translateX(-12%); opacity: 0.55; }
+  to { transform: translateX(12%); opacity: 0.95; }
+}
+@keyframes pulse-glow {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.14); opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes gust {
+  from { transform: translateX(-40vw); }
+  to { transform: translateX(120vw); }
+}
+@keyframes leaf-fly {
+  0% { transform: translate(-5vw, 0) rotate(0); }
+  50% { transform: translate(52vw, -8vh) rotate(540deg); }
+  100% { transform: translate(110vw, 6vh) rotate(1080deg); }
+}
+@keyframes tree-sway {
+  from { transform: rotate(1deg); }
+  to { transform: rotate(9deg); }
+}
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+@keyframes icon-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.35; }
+  50% { transform: scale(1.18); opacity: 0.7; }
+}
+@keyframes icon-float {
+  from { transform: translateX(-2.5px); }
+  to { transform: translateX(2.5px); }
+}
+@keyframes icon-drop {
+  0% { transform: translate(1px, -5px); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate(-3px, 11px); opacity: 0; }
+}
+@keyframes icon-flake {
+  0% { transform: translate(0, -4px); opacity: 0; }
+  20% { opacity: 1; }
+  50% { transform: translate(3px, 3px); }
+  100% { transform: translate(-2px, 11px); opacity: 0; }
+}
+@keyframes icon-bolt {
+  0%, 40%, 48%, 56%, 100% { opacity: 0.25; }
+  44%, 52% { opacity: 1; }
+}
+@keyframes icon-fog {
+  from { transform: translateX(-5px); }
+  to { transform: translateX(5px); }
+}
+
+/* Respect the operating system's "reduce motion" setting. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .raindrop, .splash, .snow-fall, .wind-line, .leaf, .shooting-star, .cloud-drift {
+    display: none;
+  }
+}
